@@ -11,5 +11,8 @@ fn main() {
     assert(codec_flatbuffers::table_field(src, 2, 0, view, off) == 0 && src[view.start..view.stop] == "茶");
     for i in src.len { assert(codec_flatbuffers::table_field(src[0..i], 2, 0, view, off) != 0 && off <= i && view.start == 44); }
     var bad = str(src); bad[47] = 1; assert(codec_flatbuffers::flatbuffers_diagnostic(codec_flatbuffers::table_field(bad, 2, 0, view, off)) == "invalid string");
-    var other = codec_flatbuffers::View { .. }; assert(codec_flatbuffers::table_field(src, 2, 0, other, off) == 0 && other.start == view.start); print("E2E OK");
+    var other = codec_flatbuffers::View { .. }; assert(codec_flatbuffers::table_field(src, 2, 0, other, off) == 0 && other.start == view.start);
+    let src4 = "\x14\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x14\x00\x04\x00\x00\x00\x08\x00\x0c\x00\x0c\x00\x00\x00\xd4\xfe\xff\xff\x0c\x00\x00\x00\x08\x07\x06\x05\x04\x03\x02\x01\x04\x00\x00\x00\xf0\x9f\x98\x80\x00";
+    assert(codec_flatbuffers::table_field(src4, 2, 0, other, off) == 0 && src4[other.start..other.stop] == "😀");
+    print("E2E OK");
 }
