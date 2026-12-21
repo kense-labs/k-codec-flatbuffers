@@ -3,8 +3,14 @@
 建议导入名为 `codec_flatbuffers`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-table_field(input, options) -> Result
-flatbuffers_diagnostic(error) -> Diagnostic
+verify_table(s: const u8[:], offset: i64&) -> i64
+table_field(s: const u8[:], slot: i64, width: i64, out: View&, offset: i64&) -> i64
+table_u32(s: const u8[:], slot: i64, default_val: u64, out: u64&, offset: i64&) -> i64
+table_i32(s: const u8[:], slot: i64, default_val: i64, out: i64&, offset: i64&) -> i64
+table_u64(s: const u8[:], slot: i64, default_val: u64, out: u64&, offset: i64&) -> i64
+table_string(s: const u8[:], slot: i64, out: View&, offset: i64&) -> i64
+table_bytes(s: const u8[:], slot: i64, out: View&, offset: i64&) -> i64
+flatbuffers_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

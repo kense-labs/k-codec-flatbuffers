@@ -2,6 +2,14 @@
 
 All notable changes to `k-codec-flatbuffers` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `verify_table`, `table_u32`, `table_i32`, `table_u64`, `table_string`, and `table_bytes`.
+
+### Changed
+- Unrolled little-endian scalar reads in `word`, `read_u16`, and `little` without subslice allocations.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
