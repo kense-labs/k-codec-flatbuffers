@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f48b3dcbf06ac7b851299c489874e76d3cb2ba6d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `207bfb77c8f0e98ba9a9dd1bdb6cb2d50c1ba335`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按 https://flatbuffers.dev/internals/ 读取普通根表、带符号虚表距离和可选槽。返回标量位值或指向原始字符串、字节向量的范围。检查虚表布局、对齐、对象边界和目标长度。未递归验证未知槽、嵌套表、联合及带大小前缀的消息。
-- [独立判据及枚举](model.k) 生成 200 个观察值，期望为真的有 11 个，为假的有 189 个。
+- [独立判据及枚举](model.k) 生成 201 个观察值，期望为真的有 12 个，为假的有 189 个。
 - 输入边界为十种槽偏移、四种标量宽度与五个截断位置。检查缺省、对齐、越界、精确范围和失败保留。另用 Python flatbuffers 26.12.11 的空表和混合字段根表逐前缀截断，检查 64 位值、未知槽和字符串终止符。
-- 契约文件 SHA-256 为 `1ae41bffaebd0941241ce67c206dbf343050a68d772193bd9bb489c6e0969706`。
+- 契约文件 SHA-256 为 `be2cec846de1cb9e9a93fec9692575a4519f1298434c8e162ed111841505cf4c`。
 
 ## 结果
 
 ```text
-states: 399 generated, 200 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=199 Evaluate=199
-VERDICT: PASS
 states: 401 generated, 201 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=200 Evaluate=200
+VERDICT: PASS
+states: 403 generated, 202 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=201 Evaluate=201
 VERDICT: PASS
 ```
 
